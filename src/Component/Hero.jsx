@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-const _motion = motion;
 import SafeMotion from "../utils/SafeMotion";
 import images from "../data/images";
 import { VscDash } from "react-icons/vsc";
@@ -15,8 +14,20 @@ import {
   useSafeReducedMotion,
 } from "../utils/motionVariants";
 
+// Height of the fixed header, so the target section isn't hidden under it
+const HEADER_OFFSET = 94;
+
 const Hero = () => {
   const reduce = useSafeReducedMotion();
+
+  const scrollToWork = (event) => {
+    const target = document.getElementById("work");
+    if (!target) return; // no #work on this page: let the browser handle the hash
+    event.preventDefault();
+    const top =
+      target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  };
 
   return (
     <SafeMotion
@@ -28,45 +39,27 @@ const Hero = () => {
         variants: container,
       }}
       aria-label="Hero"
-      className="w-full max-w-[1200px] mx-auto px-5 sm:px-6 md:px-10 xl:px-16 pt-1 sm:pt-8 lg:pt-10 pb-6 sm:pb-7 lg:pb-8 mt-16 flex flex-col gap-5 sm:gap-6 lg:gap-8"
+      className="mx-auto mt-16 flex w-full max-w-[1200px] flex-col gap-6 px-5 pb-8 pt-3 sm:gap-7 sm:px-6 sm:pt-8 md:px-10 lg:gap-8 lg:pt-12 xl:px-16"
     >
       {/* Top */}
-      <div className="flex flex-col-reverse gap-1 sm:gap-5 md:flex-row md:items-end md:justify-between md:gap-10 lg:gap-14 xl:gap-20">
-        {/* Left — headline + description */}
+      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-end md:justify-between md:gap-10 lg:gap-14 xl:gap-20">
+        {/* Left: headline + description */}
         <motion.div
-          className="flex flex-col flex-1 gap-3 sm:gap-4"
+          className="flex flex-1 flex-col gap-4"
           variants={reduce ? undefined : fadeInLeft}
         >
           <motion.h1
-            className="
-              font-semibold font-display text-[#0F0E0E]
-              md:text-[48px]
-              sm:text-[40px]
-              text-[38px]
-              tracking-normal
-              font-semibold
-              md:leading-[64px] 
-              leading-[45.2px]
-              text-grey w-full
-            "
+            className="text-balance font-display text-[2.375rem] font-semibold leading-[1.2] tracking-tight text-[#0F0E0E] sm:text-[2.5rem] md:text-5xl"
             variants={reduce ? undefined : item}
           >
             Architecting{" "}
             <span className="text-[#808080]">
-              Usable Products From Pixel To <br className="sm:hidden" />
-              Pipeline.
+              Usable Products From Pixel To Pipeline.
             </span>
           </motion.h1>
 
           <motion.p
-            className="
-              text-[#313130] max-w-[560px]
-              text-[14px]
-              sm:text-[16px]
-              leading-[22px]
-              xl:leading-[1.75]
-              tracking-[0.28px]
-            "
+            className="max-w-xl text-[15px] leading-relaxed text-zinc-700 sm:text-base"
             variants={reduce ? undefined : item}
             transition={reduce ? { duration: 0 } : { delay: 0.18 }}
           >
@@ -77,14 +70,13 @@ const Hero = () => {
           </motion.p>
         </motion.div>
 
-        {/* Right — greeting + role */}
+        {/* Right: greeting + role */}
         <motion.div
-          className="flex flex-col gap-1 flex-shrink-0 md:pb-4 md:min-w-[240px] lg:pb-6 lg:min-w-[300px] xl:min-w-[340px]"
+          className="flex shrink-0 flex-col gap-1.5 md:min-w-[240px] md:pb-4 lg:min-w-[300px] lg:pb-6 xl:min-w-[340px]"
           variants={reduce ? undefined : fadeInRight}
         >
-          {/* "Hi, I'm Muktar" with curve decoration */}
-          <motion.span
-            className="relative self-start inline-block"
+          <motion.p
+            className="relative inline-block self-start text-base font-medium text-zinc-600"
             variants={reduce ? undefined : scaleIn}
           >
             {images?.vector_curve && (
@@ -93,72 +85,38 @@ const Hero = () => {
                 alt=""
                 aria-hidden="true"
                 decoding="async"
-                loading="lazy"
-                className="absolute pointer-events-none -top-[18px] -left-[6px] w-[44px] h-[33px] sm:w-[50px] sm:h-[37px] sm:-top-[20px]"
+                className="pointer-events-none absolute -left-1.5 -top-[18px] h-[33px] w-[44px] sm:-top-5 sm:h-[37px] sm:w-[50px]"
               />
             )}
-            <motion.span
-              className="
-                font-medium text-gray-800
-                text-[16px]
-              "
-              variants={reduce ? undefined : item}
-            >
-              Hi there, I'm{" "}
-              <motion.span
-                className="font-medium text-[#878789] underline-offset-4 decoration-[0.1em] decoration-gray-500/40 underline"
-                whileHover={reduce ? {} : { scale: 1.05 }}
-                transition={
-                  reduce ? { duration: 0 } : { type: "spring", stiffness: 400 }
-                }
-              >
-                Muktar
-              </motion.span>
-              ,
-            </motion.span>
-          </motion.span>
+            Hi there, I&apos;m{" "}
+            <span className="font-semibold text-zinc-900 underline decoration-zinc-400/60 decoration-[0.1em] underline-offset-4">
+              Muktar
+            </span>
+            ,
+          </motion.p>
 
-          {/* Role + underline */}
           <motion.div
-            className="relative self-start mt-1"
+            className="relative self-start"
             variants={reduce ? undefined : item}
           >
-            <motion.p
-              className="
-                text-[#313130] leading-[1.5]
-                text-[16px]
-              "
-            >
+            <p className="text-base leading-normal text-zinc-600">
               A{" "}
-              <motion.span
-                className="font-[600] text-[#878789]"
-                whileHover={reduce ? undefined : { scale: 1.02 }}
-                transition={
-                  reduce ? undefined : { type: "spring", stiffness: 400 }
-                }
-              >
+              <span className="font-semibold text-zinc-900">
                 Software Engineer
-              </motion.span>{" "}
+              </span>{" "}
               and{" "}
-              <motion.span
-                className="font-medium text-[#878789]"
-                whileHover={reduce ? undefined : { scale: 1.02 }}
-                transition={
-                  reduce ? undefined : { type: "spring", stiffness: 400 }
-                }
-              >
+              <span className="font-semibold text-zinc-900">
                 UI/UX Designer
-              </motion.span>
+              </span>
               .
-            </motion.p>
+            </p>
             {images?.underline && (
               <img
                 src={images.underline}
                 alt=""
                 aria-hidden="true"
                 decoding="async"
-                loading="lazy"
-                className="block w-40 h-5 pl-3 -translate-y-1"
+                className="block h-5 w-40 -translate-y-1 pl-3"
               />
             )}
           </motion.div>
@@ -166,75 +124,31 @@ const Hero = () => {
       </div>
 
       {/* Hairline divider */}
-      <div className="w-full h-px bg-[#878789]/6" />
+      <div className="h-px w-full bg-zinc-200" aria-hidden="true" />
 
-      {/* Bottom — project meta */}
+      {/* Bottom: project link + date range */}
       <motion.div
-        className="
-          flex items-center justify-between w-full font-semibold text-gray-800
-          text-[14px]
-          sm:text-[16px]
-        "
+        className="flex w-full items-center justify-between gap-4"
         variants={reduce ? undefined : fadeInUp}
       >
-        <motion.p
-          className="
-            flex items-center 
-            text-[14px]
-            sm:text-[16px]
-            leading-[32px]
-            font-[500] 
-            sm:font-semibold cursor-pointer
-          "
-          whileHover={reduce ? {} : { x: 5 }}
-          transition={
-            reduce ? { duration: 0 } : { type: "spring", stiffness: 300 }
-          }
-          onClick={() => {
-            const workSection = document.getElementById("work");
-            const offset = 94; // Adjust this value based on your header height
-            const top =
-              workSection.getBoundingClientRect().top +
-              window.pageYOffset -
-              offset;
-            window.scrollTo({ top, behavior: "smooth" });
-          }}
+        <a
+          href="#work"
+          onClick={scrollToWork}
+          className="group -ml-3 inline-flex min-h-[44px] touch-manipulation items-center gap-1 rounded-full px-3 text-sm font-semibold text-zinc-900 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 active:scale-[0.98] sm:text-base motion-reduce:transition-none motion-reduce:active:scale-100"
         >
-          Selected Projects{" "}
-          <motion.div>
-            <LuChevronRight size={20} />
-          </motion.div>
-        </motion.p>
-        <motion.p
-          className="flex items-center gap-0.5"
-          variants={reduce ? undefined : item}
-        >
-          <motion.span
-            className="
-              text-[#878789] 
-              text-[14px]
-              sm:text-[16px]
-              leading-[32px]
-              font-[500] 
-              sm:font-semibold
-            "
-          >
-            From 2025
-          </motion.span>
-          <VscDash className="text-[#878789]" />
-          <motion.span
-            className="
-              text-gray-800
-              text-[14px]
-              sm:text-[16px]
-              leading-[32px]
-              font-[500] 
-              sm:font-semibold
-            "
-          >
-            Present
-          </motion.span>
-        </motion.p>
+          Selected Projects
+          <LuChevronRight
+            size={20}
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transform-none"
+          />
+        </a>
+
+        <p className="flex items-center gap-1 text-sm font-medium tabular-nums sm:text-base">
+          <span className="text-zinc-500">From 2025</span>
+          <VscDash aria-hidden="true" className="text-zinc-400" />
+          <span className="text-zinc-900">Present</span>
+        </p>
       </motion.div>
     </SafeMotion>
   );

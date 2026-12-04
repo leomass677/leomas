@@ -1,20 +1,23 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-const _motion = motion;
 import SafeMotion from "../utils/SafeMotion";
 import { useSafeReducedMotion } from "../utils/motionVariants";
 import UserCard from "./UserCard";
-import { VscDash } from "react-icons/vsc";
-import { LuText, LuX } from "react-icons/lu";
-import workdetails from "../data/workdetails";
+import { LuText, LuX, LuArrowUpRight } from "react-icons/lu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const navigateTo = useNavigate();
   const reduce = useSafeReducedMotion();
-  const footer = workdetails.footer;
+
+  /* ── Detect scroll for frosted glass effect ── */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   /* ── Close mobile menu on route change ── */
   useEffect(() => {
@@ -29,9 +32,8 @@ const Navbar = () => {
     };
   }, [isOpen]);
 
-  /* ── Handle navigation (no forced scroll) ── */
-  const handleNavigation = (path) => {
-    navigateTo(path);
+  const handleLinkClick = () => {
+    setIsOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -44,12 +46,6 @@ const Navbar = () => {
     <>
       <style>{`
         .font-dm { font-family: 'DM Sans', system-ui, sans-serif; }
-
-        @keyframes pulse-dot {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50%       { opacity: 0.4; transform: scale(0.75); }
-        }
-        .pulse-dot { animation: pulse-dot 2.5s ease-in-out infinite; }
       `}</style>
 
       {/* ── Fixed nav wrapper ── */}
@@ -60,114 +56,117 @@ const Navbar = () => {
           animate: { y: 0 },
           transition: reduce
             ? { duration: 0 }
-            : { duration: 0.45, type: "spring", stiffness: 100 },
+            : { duration: 0.45, type: "spring", stiffness: 110, damping: 20 },
         }}
-        className="fixed top-0 left-0 w-full z-50 bg-[#FCFCFD] transition-shadow duration-300"
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+          scrolled || isOpen
+            ? "bg-[#FCFCFD]/85 backdrop-blur-md border-b border-[#6B6B59]/10 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]"
+            : "bg-transparent border-b border-transparent"
+        }`}
       >
         {/* ── Inner bar ── */}
-        {/* h-16 on mobile (64px), h-20 on md+ */}
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-[80px] h-16 md:h-20 flex items-center justify-between">
           {/* Logo / UserCard */}
           <motion.div
             whileHover={reduce ? undefined : { scale: 1.02 }}
             whileTap={reduce ? undefined : { scale: 0.98 }}
-            className="no-underline flex-shrink-0"
+            className="flex-shrink-0"
           >
-            <Link to="/" className="no-underline">
+            <Link
+              to="/"
+              onClick={handleLinkClick}
+              className="no-underline block"
+            >
               <UserCard />
             </Link>
           </motion.div>
 
-          {/* Desktop: nav links + CTA */}
+          {/* Desktop: Pill nav container + CTA */}
           <div className="hidden md:flex items-center gap-6">
-            {/* Nav links with scroll-flip animation */}
-            <div className="flex items-center relative">
-              {/* Vertical divider between links */}
-              <VscDash className="absolute left-1/2 -translate-x-1/2 rotate-90 text-3xl text-[#9A9A82] pointer-events-none" />
-
-              {navigation.map((item, idx) => {
+            <div className="flex items-center gap-1 p-1 rounded-full  bg-white/10 border border-[#6B6B59]/10 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]">
+              {navigation.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
-                  <motion.div
+                  <Link
                     key={item.name}
-                    initial={
-                      reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      reduce
-                        ? { duration: 0 }
-                        : { delay: idx * 0.06, duration: 0.28 }
-                    }
-                    className="flex gap-5 items-center"
+                    to={item.path}
+                    onClick={handleLinkClick}
+                    className="relative px-4 py-1.5 rounded-full no-underline font-dm text-[14px] select-none"
                   >
-                    <div
-                      onClick={() => handleNavigation(item.path)}
-                      className="relative px-[16px] py-1.5 no-underline font-dm cursor-pointer"
-                    >
-                      {/* Flip container: normal → bold on hover / active */}
-                      <span className="flex flex-col h-6 overflow-hidden group">
-                        {/* Line 1 — default */}
-                        <p
-                          className={`px-1 transition-all duration-200 ease-in leading-6 ${
-                            isActive
-                              ? "text-[#6B6B59] font-bold -translate-y-6"
-                              : "text-[#808080] group-hover:-translate-y-6"
-                          }`}
-                        >
-                          {item.name}
-                        </p>
-                        {/* Line 2 — hovered / active (bold) */}
-                        <p
-                          className={`px-1 font-bold transition-all duration-300 ease-out leading-6 ${
-                            isActive
-                              ? "text-[#6B6B59] -translate-y-6"
-                              : "text-[#313130] group-hover:-translate-y-6"
-                          }`}
-                        >
-                          {item.name}
-                        </p>
+                    {/* Animated active background pill */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        transition={
+                          reduce
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 30 }
+                        }
+                        className="absolute inset-0 bg-white/30 rounded-xl shadow-2xs border border-[#6B6B59]/10"
+                      />
+                    )}
+
+                    {/* Flip text container */}
+                    <span className="relative z-10 flex flex-col h-5 overflow-hidden group">
+                      <span
+                        className={`transition-transform duration-200 ease-out leading-5 ${
+                          isActive
+                            ? "text-[#6B6B59] font-semibold -translate-y-5"
+                            : "text-[#666664] font-medium group-hover:-translate-y-5"
+                        }`}
+                      >
+                        {item.name}
                       </span>
-                    </div>
-                  </motion.div>
+                      <span
+                        className={`font-semibold transition-transform duration-200 ease-out leading-5 ${
+                          isActive
+                            ? "text-[#313130] -translate-y-5"
+                            : "text-[#0F0E0E] group-hover:-translate-y-5"
+                        }`}
+                      >
+                        {item.name}
+                      </span>
+                    </span>
+                  </Link>
                 );
               })}
             </div>
 
             {/* Let's Talk CTA */}
-            <motion.button
-              onClick={() => {
-                handleNavigation("/contact");
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              whileHover={reduce ? undefined : { scale: 1.05 }}
-              whileTap={reduce ? undefined : { scale: 0.95 }}
+            <motion.div
+              whileHover={reduce ? undefined : { scale: 1.03 }}
+              whileTap={reduce ? undefined : { scale: 0.97 }}
               transition={
                 reduce
                   ? { duration: 0 }
-                  : { type: "spring", stiffness: 400, damping: 17 }
+                  : { type: "spring", stiffness: 400, damping: 20 }
               }
-              className="
-                font-dm text-white bg-dark shadow-md backdrop-blur-2xl
-                rounded-full px-6 pl-[26px] py-4 pb-[18px]
-                text-[14px] font-medium
-                tracking-wide
-                scale-95 hover:scale-105
-                hover:shadow-md
-                transition-all duration-150 cursor-pointer
-              "
             >
-              Let's Talk
-            </motion.button>
+              <Link
+                to="/contact"
+                onClick={handleLinkClick}
+                className="
+                  group inline-flex items-center gap-1.5
+                  font-dm text-white bg-[#141413] hover:bg-[#272725]
+                  rounded-full px-5 py-2.5
+                  text-[14px] font-medium tracking-wide
+                  shadow-sm hover:shadow-md
+                  transition-colors duration-200 no-underline
+                "
+              >
+                <span>Let's Talk</span>
+                <LuArrowUpRight className="w-4 h-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+              </Link>
+            </motion.div>
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Mobile hamburger button */}
           <motion.button
             onClick={() => setIsOpen((v) => !v)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            whileTap={reduce ? undefined : { scale: 0.9 }}
-            className="md:hidden text-[28px] text-[#0F0E0E] p-1 flex items-center justify-center"
+            whileTap={reduce ? undefined : { scale: 0.92 }}
+            className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[22px] text-[#0F0E0E] hover:bg-[#6B6B59]/10 transition-colors cursor-pointer"
           >
             {isOpen ? <LuX /> : <LuText />}
           </motion.button>
@@ -180,129 +179,65 @@ const Navbar = () => {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="md:hidden overflow-hidden bg-[#FCFCFD]/97 backdrop-blur-xl border-t border-[#6B6B59]/[0.08]"
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="md:hidden overflow-hidden bg-[#FCFCFD]/98 backdrop-blur-xl border-b border-[#6B6B59]/10"
             >
-              <motion.div
-                className="px-5 pt-4 pb-6 flex flex-col gap-1"
-                initial={{ y: -20 }}
-                animate={{ y: 0 }}
-                transition={{ delay: 0.1, duration: 0.3 }}
-              >
-                {/* Nav links */}
+              <div className="px-5 pt-3 pb-7 flex flex-col gap-2 font-dm">
                 {navigation.map((item, idx) => {
                   const isActive = location.pathname === item.path;
                   return (
                     <motion.div
                       key={item.name}
                       initial={
-                        reduce ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }
+                        reduce ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }
                       }
                       animate={{ opacity: 1, x: 0 }}
                       transition={
                         reduce
                           ? { duration: 0 }
-                          : { delay: 0.06 + idx * 0.06, duration: 0.28 }
+                          : { delay: 0.05 + idx * 0.05, duration: 0.22 }
                       }
-                      className="flex"
                     >
-                      <div
-                        onClick={() => {
-                          handleNavigation(item.path);
-
-                          setIsOpen(false);
-                        }}
-                        className={`
-                          font-dm text-[16px] w-full font-medium tracking-[0.01em]
-                          px-3.5 py-2.5 rounded-[10px] no-underline
-                          transition-all duration-200 cursor-pointer
-                          ${isActive ? "text-dark italic font-bold" : "text-gray-500 italic"}
-                        `}
+                      <Link
+                        to={item.path}
+                        onClick={handleLinkClick}
+                        className={`flex items-center justify-between px-4 py-3 rounded-xl text-base no-underline transition-colors ${
+                          isActive
+                            ? "bg-[#6B6B59]/10 text-[#313130] font-semibold"
+                            : "text-[#666664] hover:bg-[#6B6B59]/5 hover:text-[#0F0E0E] font-medium"
+                        }`}
                       >
-                        {item.name}
-                      </div>
+                        <span>{item.name}</span>
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#6B6B59]" />
+                        )}
+                      </Link>
                     </motion.div>
                   );
                 })}
 
-                {/* Availability + action buttons */}
                 <motion.div
-                  className="mt-3 pt-3 border-t border-[#6B6B59]/10 flex flex-col gap-3"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={reduce ? { opacity: 1 } : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3, duration: 0.3 }}
+                  transition={{ delay: 0.15, duration: 0.22 }}
+                  className="pt-3 mt-1 border-t border-[#6B6B59]/10"
                 >
-                  <div className="flex flex-col gap-3 mt-2">
-                    {/* Let's Talk */}
-                    <motion.button
-                      onClick={() => {
-                        handleNavigation("/contact");
-
-                        setIsOpen(false);
-                      }}
-                      whileHover={reduce ? undefined : { scale: 1.02 }}
-                      whileTap={reduce ? undefined : { scale: 0.98 }}
-                      initial={{ opacity: 0, y: -1, scale: 0 }}
-                      animate={{ opacity: 1, y: 1, scale: 1 }}
-                      transition={{ delay: 0.1, duration: 0.2 }}
-                      className="
-                        w-full text-center px-8 py-4
-                        bg-[#0F0E0E] text-[#f8f8f5]
-                        font-dm text-[14px] font-medium
-                        rounded-[32px]
-                        active:scale-95 transition-all ease-in-out duration-200
-                        cursor-pointer border-none
-                      "
-                    >
-                      Drop me a massage
-                    </motion.button>
-
-                    {/* Download CV */}
-                    <motion.a
-                      href={footer.downloads.cv.url}
-                      download
-                      onClick={() => {
-                        window.open(footer.downloads.cv.url, "_blank");
-                        setIsOpen(false);
-                      }}
-                      whileHover={reduce ? undefined : { scale: 1.02 }}
-                      whileTap={reduce ? undefined : { scale: 0.98 }}
-                      className="
-                        w-full text-center px-8 py-4
-                        bg-[#878789] text-[#f8f8f5]
-                        font-dm text-[14px] font-medium
-                        rounded-[32px]
-                        active:scale-95 transition-all ease-in-out duration-200
-                        cursor-pointer border-none
-                      "
-                    >
-                      Download CV
-                    </motion.a>
-                  </div>
+                  <Link
+                    to="/contact"
+                    onClick={handleLinkClick}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#141413] text-white text-[15px] font-medium no-underline shadow-sm active:scale-[0.99] transition-transform"
+                  >
+                    <span>Let's Talk</span>
+                    <LuArrowUpRight className="w-4 h-4" />
+                  </Link>
                 </motion.div>
-              </motion.div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </SafeMotion>
-
-      {/* ── Mobile backdrop ── */}
-      {/* Dim the page behind the open menu; click to close */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#0F0E0E]/40 backdrop-blur-[2px] md:hidden"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-          />
-        )}
-      </AnimatePresence>
     </>
   );
 };
 
-export default React.memo(Navbar);
+export default Navbar;

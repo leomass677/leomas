@@ -8,6 +8,10 @@ import beiroot_mockup_mobile from "../assets/beiroot_mockup_mobile.svg";
 import splitz_mockup from "../assets/split_mockup.svg";
 import splitz from "../assets/splitz.svg";
 import beiroot from "../assets/beiroot.svg";
+import advisor_dashboard from "../assets/ai-advisor.png";
+import cgpa_calculator from "../assets/cgpa-calculator.png";
+import resource_hub from "../assets/resources-hub.png";
+import student_dashbaord from "../assets/student-dashbaord.png";
 
 const workDetails = {
   version: "v1.0.0",
@@ -109,7 +113,7 @@ const workDetails = {
       year: 2026,
       link: "https://beiroot.netlify.app",
       header: {
-        prefix: "Designing",
+        prefix: "Designed & Developed",
         highlight: "Beiroot Food Ordering Platform",
       },
       overview:
@@ -117,9 +121,9 @@ const workDetails = {
 
       details: [
         { label: "Designed with", value: "Figma" },
-        { label: "Developed with", value: "React & Tailwind CSS" },
         { label: "Platform", value: "Web" },
-        { label: "Role", value: "UI/UX Designer & Frontend Developer" },
+        { label: "Developed with", value: "React, JavaScript, Tailwind CSS" },
+        { label: "Role", value: "UI/UX Designer & Front-end Developer" },
         { label: "Year", value: 2025 },
       ],
 
@@ -192,9 +196,9 @@ const workDetails = {
       description:
         "Create tailored resumes and compelling cover letters in minutes. Powered by AI to highlight your strengths and match job descriptions perfectly.",
       year: 2025,
-      link: "https:",
+      link: "",
       header: {
-        prefix: "Designing",
+        prefix: "Designed",
         highlight: "AI Resume and Cover Letter Builder",
       },
       overview:
@@ -264,7 +268,7 @@ const workDetails = {
       year: 2025,
       link: "",
       header: {
-        prefix: "Designing",
+        prefix: "Designed",
         highlight: "Crowdsourced Price Intelligence",
       },
       overview:
@@ -319,6 +323,80 @@ const workDetails = {
         title: "Key Insights & Growth",
         description:
           "Mastered the art of designing for community trust, ensuring that a data-heavy platform feels approachable and simple for the end-user.",
+      },
+    },
+    {
+      id: 5,
+      slug: "student-advising-system",
+      path: "student-advising-system",
+      title: "Student Advising System",
+      description:
+        "Track your GPA, plan your courses, check graduation eligibility, and receive AI-powered academic guidance all in one place for Al-Hikmah University students.",
+      year: 2026,
+      link: "",
+      header: {
+        prefix: "Developing",
+        highlight: "Student Advising System",
+      },
+      overview:
+        "A student focused academic planning platform that helps Al-Hikmah University students monitor their academic progress, calculate their CGPA, plan course registrations, check graduation eligibility, and advising support.",
+      details: [
+        { label: "Platform", value: "Web Application" },
+        { label: "Role", value: "Front-end Developer" },
+        {
+          label: "Developed with",
+          value: "React, TypeScript, Firebase, Node.js",
+        },
+        { label: "Year", value: 2026 },
+      ],
+      cardImage: student_dashbaord,
+      cardImageAlt: "Student Advising System dashboard preview",
+      backgroundStory: [
+        "University students often need to independently track course requirements, academic performance, graduation progress, and eligibility for their next registration. Important information may be fragmented across result sheets, handbooks, and academic advisers.",
+        "The Student Advising System was created to bring these processes into one accessible platform. It gives students a clearer view of their academic journey while providing advisers with tools to support informed decisions.",
+        "The platform prioritizes clarity and usability, presenting complex academic information through dashboards, calculators, eligibility checks, course-planning tools, and guidance from an AI academic adviser.",
+      ],
+      contribution: [
+        "User Research",
+        "Frontend development",
+        "Responsive design",
+        "Design systems",
+      ],
+
+      designGoal:
+        "To create a reliable, accessible academic planning tool that makes CGPA tracking, course planning, graduation checks, and academic guidance simple and understandable for students.",
+      outcome:
+        "A centralized advising platform that helps students understand their academic standing, make better course decisions, prepare for registration, and monitor their progress toward graduation.",
+      keySolutions: [
+        "Student dashboard",
+        "CGPA and GPA calculator",
+        "Course planning and allocation",
+        "Graduation eligibility checker",
+        "Academic adviser",
+        "Result upload",
+        "Academic resources hub",
+      ],
+      ideaGeneration: {
+        title: "Generating ideas from academic needs...",
+        description:
+          "Turning student pain points into a connected set of tools for monitoring performance, planning courses, checking eligibility, and receiving academic guidance.",
+      },
+      informationArchitecture: {
+        title: "Information Architecture",
+        description:
+          "The system is organized around the student's academic journey. The main experience provides quick access to the dashboard, CGPA calculator, course planning, graduation eligibility, result upload, resources, and AI advising.",
+        image: architecture,
+        imageAlt: "Student Advising System information architecture",
+      },
+      visualIdentity: {
+        title: "Visual Identity & Mockups",
+        image: advisor_dashboard,
+        imageAlt: "Student Advising System design and interface mockups",
+      },
+      insights: {
+        title: "Key Insights & Growth",
+        description:
+          "This project strengthened my experience in designing data-heavy student interfaces, integrating AI services, building academic calculations, managing role-based workflows, and structuring complex information for clarity.",
       },
     },
   ],

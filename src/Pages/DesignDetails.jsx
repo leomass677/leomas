@@ -64,10 +64,7 @@ const DesignDetails = () => {
   };
 
   return (
-    <main
-      onLoad={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="min-h-screen bg-[#FCFCFD] mt-14 sm:mt-14 md:mt-16 lg:mt-20 mb-4 pb-20"
-    >
+    <main className="min-h-screen bg-[#FCFCFD] mt-14 sm:mt-14 md:mt-16 lg:mt-20 mb-4 pb-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-16">
         {/* ━━━ HEADER ━━━ */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 lg:gap-12 mb-8 lg:mb-10">
@@ -79,7 +76,7 @@ const DesignDetails = () => {
                 className=" font-semibold text-[#878789] tracking-[-0.02em] leading-[1.12]
               text-[28px] sm:text-[34px] md:text-[38px] lg:text-[42px]"
               >
-                Designing
+                {currentProject.header.prefix || "Designing"}
               </p>
             </div>
             <h1
@@ -112,10 +109,14 @@ const DesignDetails = () => {
                 sm:text-[16px]
                 leading-[32px]
                 font-[500] 
-                sm:font-semibold cursor-pointer"
+                sm:font-semibold cursor-pointer hover:transition-all hover:translate-x-4 ease-out duration-200 inline-block max-w-fit flex-col items-start group"
               >
-                View Website
-                <LuChevronRight size={20} className="" />
+                <span className="flex items-center justify-center">
+                  View Website
+                  <LuChevronRight size={20} className="" />
+                </span>
+
+                <div className="w-[82%] border rounded-2xl border-gray-400 group:opacity-100 opacity-0" />
               </a>
             )}
           </div>
@@ -139,7 +140,7 @@ const DesignDetails = () => {
         {currentProject.cardImage && (
           <div
             className={`w-full overflow-hidden
-              liner
+               bg-olive-faint/35
               lg:rounded-[32px]
               p-4 sm:p-6 lg:p-10 xl:p-12
               flex items-center justify-center

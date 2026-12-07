@@ -1,13 +1,10 @@
 import React from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { motion } from "framer-motion";
-const _motion = motion;
-import { useSafeReducedMotion, item } from "../utils/motionVariants";
+import { useSafeReducedMotion } from "../utils/motionVariants";
 import ImageWithSkeleton from "./ImageWithSkeleton";
-import images from "../data/images";
 import { Link } from "react-router-dom";
 import workDetails from "../data/workdetails";
-import { LuChevronRight } from "react-icons/lu";
 
 const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
   const reduce = useSafeReducedMotion();
@@ -21,36 +18,39 @@ const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
       {basicinfo.map((project, index) => (
         <motion.div
           key={project.id}
-          initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-          whileInView={reduce ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px", amount: 0.2 }}
+          // First item renders immediately visible — no enter animation.
+          // This guarantees it shows even if the image is slow to load.
+          initial={index === 0 || reduce ? false : { opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={
             reduce ? { duration: 0 } : { duration: 0.48, delay: index * 0.08 }
           }
-          variants={reduce ? undefined : item}
         >
           <Link
             to={`/work/${project.path}`}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex flex-col gap-4 sm:gap-5 lg:gap-6"
+            className="group flex flex-col gap-4 sm:gap-5 lg:gap-6"
           >
             {/* ── Image card ── */}
             <div
-              className={`w-full overflow-hidden
-              liner
+              className={`w-full bg-olive-faint/35 overflow-hidden
               lg:rounded-[32px]
               p-4 sm:p-6 lg:p-10 xl:p-12
               flex items-center justify-center
               transition-all duration-300 ease-out
-              ${parseInt(project.id) % 2 === 0 ? "rounded-tr-4xl rounded-bl-4xl" : "rounded-tl-4xl rounded-br-4xl"}
-              `}
+              ${
+                index % 2 === 0
+                  ? "rounded-tr-4xl rounded-bl-4xl"
+                  : "rounded-tl-4xl rounded-br-4xl"
+              }`}
             >
               <div className="w-full overflow-hidden">
                 <ImageWithSkeleton
                   src={project.cardImage || image}
                   alt={project.cardImageAlt || imageAlt}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  wrapperClassName="w-full max-w-[852px] mx-auto"
+                  loading={index <= 2 ? "eager" : "lazy"}
+                  wrapperClassName="w-full max-w-[852px] mx-auto aspect-[16/10]"
                   imgClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 />
               </div>
@@ -58,15 +58,13 @@ const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
 
             {/* ── Meta row ── */}
             <div className="flex flex-col px-1">
-              {/* Title row */}
               <div className="flex items-start justify-between">
                 <h6
                   className="
-                  font-bold tracking-[-0.015em]        
+                  font-bold tracking-[-0.015em]
                   md:text-[18px]
                   text-[16px]
                   leading-[32px]
-                  font-semibold
                   text-gray-700
                   flex items-center gap-1.5 flex-wrap
                 "
@@ -89,23 +87,15 @@ const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
                   text-gray-500 font-normal flex-shrink-0
                   text-[16px]
                   leading-[32px]
-                  font-[350] 
+                  font-[350]
                 "
                 >
-                  ©{project.year}
+                  © {project.year}
                 </span>
               </div>
 
-              {/* Description */}
-              <p
-                className="
-                text-gray-500
-                text-[14px] sm:text-[16px]
-                sm:leading-[24px]
-                font-normal 
-              "
-              >
-                {project.description.split(". ").slice(0, 1).join(". ")}.
+              <p className="text-gray-500 text-[14px] sm:text-[16px] sm:leading-[24px] font-normal line-clamp-2">
+                {project.description}
               </p>
             </div>
           </Link>

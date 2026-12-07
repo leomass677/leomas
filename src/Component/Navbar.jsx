@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import SafeMotion from "../utils/SafeMotion";
@@ -60,7 +60,7 @@ const Navbar = () => {
         }}
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled || isOpen
-            ? "bg-[#FCFCFD]/85 backdrop-blur-md border-b border-[#6B6B59]/10 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]"
+            ? "bg-[#FCFCFD]/75 backdrop-blur-md border-b border-[#6B6B59]/8 shadow-[0_4px_16px_-20px_rgba(0,0,0,0.04)]"
             : "bg-transparent border-b border-transparent"
         }`}
       >

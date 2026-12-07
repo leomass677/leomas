@@ -8,6 +8,10 @@ import vector_curve from "../assets/vector_curve.svg";
 import underline from "../assets/Underline.svg";
 import screen1 from "../assets/screen_1.svg";
 import screen2 from "../assets/screen_2.svg";
+import advisor_dashboard from "../assets/ai-advisor.png";
+import cgpa_calculator from "../assets/cgpa-calculator.png";
+import resource_hub from "../assets/resources-hub.png";
+import student_dashbaord from "../assets/student-dashbaord.png";
 
 const images = {
   Profiler1,
@@ -20,6 +24,10 @@ const images = {
   underline,
   screen1,
   screen2,
+  advisor_dashboard,
+  cgpa_calculator,
+  resource_hub,
+  student_dashbaord,
 };
 
 export default images;

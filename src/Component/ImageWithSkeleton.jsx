@@ -9,7 +9,6 @@ const ImageWithSkeleton = ({
   skeletonClassName = "",
   loading = "lazy",
   decoding = "async",
-  // Responsive sources: [{ srcSet, type?, media? }]
   sources = null,
   srcSet = undefined,
   sizes = undefined,
@@ -17,8 +16,9 @@ const ImageWithSkeleton = ({
 }) => {
   const [loaded, setLoaded] = useState(false);
   const [hidePlaceholder, setHidePlaceholder] = useState(false);
+  const reduce = useSafeReducedMotion();
 
-  // After the image has faded in, remove the placeholder from the flow
+  // Keep the skeleton mounted briefly after load so it can fade out
   useEffect(() => {
     if (loaded) {
       const t = setTimeout(() => setHidePlaceholder(true), 380);
@@ -27,16 +27,35 @@ const ImageWithSkeleton = ({
     setHidePlaceholder(false);
   }, [loaded]);
 
-  const reduce = useSafeReducedMotion();
+  // Skip fade entirely for eager images or when reduced motion is on
+  const skipFade = loading === "eager" || reduce;
+  const imgOpacity = skipFade ? 1 : loaded ? 1 : 0;
+  const skeletonOpacity = skipFade ? 0 : loaded ? 0 : 1;
+  const imgTransition = skipFade ? "none" : "opacity 0.38s ease-out";
+  const skeletonTransition = skipFade ? "none" : "opacity 0.35s ease-in-out";
+
+  const imgProps = {
+    src,
+    srcSet,
+    sizes,
+    alt,
+    loading,
+    decoding,
+    onLoad: () => setLoaded(true),
+    onError: () => setLoaded(true), // show broken state rather than stuck skeleton
+    style: { opacity: imgOpacity, transition: imgTransition },
+    className: `block w-full ${imgClassName}`,
+    ...props,
+  };
 
   return (
     <div className={`relative overflow-hidden ${wrapperClassName}`}>
       {!hidePlaceholder && (
         <div
-          className={`absolute inset-0 rounded-md liner ${!loaded ? "animate-pulse" : ""} ${skeletonClassName}`}
+          className={`absolute inset-0 rounded-md ${!loaded ? "animate-pulse" : ""} ${skeletonClassName}`}
           style={{
-            opacity: loaded ? 0 : 1,
-            transition: "opacity 0.35s ease-in-out",
+            opacity: skeletonOpacity,
+            transition: skeletonTransition,
             pointerEvents: "none",
             backgroundRepeat: "no-repeat",
             backgroundSize: "cover",
@@ -50,68 +69,10 @@ const ImageWithSkeleton = ({
           {sources.map((s, i) => (
             <source key={i} srcSet={s.srcSet} type={s.type} media={s.media} />
           ))}
-          {reduce ? (
-            <img
-              src={src}
-              srcSet={srcSet}
-              sizes={sizes}
-              alt={alt}
-              loading={loading}
-              decoding={decoding}
-              onLoad={() => setLoaded(true)}
-              onError={() => setLoaded(true)}
-              className={`block w-full ${imgClassName}`}
-              {...props}
-            />
-          ) : (
-            <img
-              src={src}
-              srcSet={srcSet}
-              sizes={sizes}
-              alt={alt}
-              loading={loading}
-              decoding={decoding}
-              onLoad={() => setLoaded(true)}
-              onError={() => setLoaded(true)}
-              style={{
-                opacity: loaded ? 1 : 0,
-                transition: "opacity 0.38s ease-out",
-              }}
-              className={`block w-full ${imgClassName}`}
-              {...props}
-            />
-          )}
+          <img {...imgProps} />
         </picture>
-      ) : reduce ? (
-        <img
-          src={src}
-          srcSet={srcSet}
-          sizes={sizes}
-          alt={alt}
-          loading={loading}
-          decoding={decoding}
-          onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
-          className={`block w-full ${imgClassName}`}
-          {...props}
-        />
       ) : (
-        <img
-          src={src}
-          srcSet={srcSet}
-          sizes={sizes}
-          alt={alt}
-          loading={loading}
-          decoding={decoding}
-          onLoad={() => setLoaded(true)}
-          onError={() => setLoaded(true)}
-          style={{
-            opacity: loaded ? 1 : 0,
-            transition: "opacity 0.38s ease-out",
-          }}
-          className={`block w-full ${imgClassName}`}
-          {...props}
-        />
+        <img {...imgProps} />
       )}
     </div>
   );

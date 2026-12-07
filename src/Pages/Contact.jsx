@@ -157,10 +157,7 @@ const Contact = () => {
   };
 
   return (
-    <main
-      onLoad={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="min-h-screen bg-[#FCFCFD] flex items-center justify-center pt-8 sm:pt-24 pb-20 px-4 sm:px-6 mb-24 overflow-hidden"
-    >
+    <main className="min-h-screen bg-[#FCFCFD] flex items-center justify-center pt-8 sm:pt-24 pb-20 px-4 sm:px-6 mb-24 overflow-hidden">
       <motion.div
         className="w-full max-w-[560px] flex flex-col gap-10"
         initial="hidden"

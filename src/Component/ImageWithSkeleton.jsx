@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { useSafeReducedMotion } from "../utils/motionVariants";
 
 const ImageWithSkeleton = ({
@@ -10,8 +13,9 @@ const ImageWithSkeleton = ({
   loading = "lazy",
   decoding = "async",
   sources = null,
-  srcSet = undefined,
-  sizes = undefined,
+  sizes = "100vw",
+  width,
+  height,
   ...props
 }) => {
   const [loaded, setLoaded] = useState(false);
@@ -34,10 +38,15 @@ const ImageWithSkeleton = ({
   const imgTransition = skipFade ? "none" : "opacity 0.38s ease-out";
   const skeletonTransition = skipFade ? "none" : "opacity 0.35s ease-in-out";
 
+  const imageWidth = width ?? (typeof src === "object" ? src.width : undefined);
+  const imageHeight =
+    height ?? (typeof src === "object" ? src.height : undefined);
+
   const imgProps = {
     src,
-    srcSet,
     sizes,
+    width: imageWidth,
+    height: imageHeight,
     alt,
     loading,
     decoding,
@@ -69,10 +78,10 @@ const ImageWithSkeleton = ({
           {sources.map((s, i) => (
             <source key={i} srcSet={s.srcSet} type={s.type} media={s.media} />
           ))}
-          <img {...imgProps} />
+          <Image {...imgProps} />
         </picture>
       ) : (
-        <img {...imgProps} />
+        <Image {...imgProps} />
       )}
     </div>
   );

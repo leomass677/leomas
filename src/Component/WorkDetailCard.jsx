@@ -1,9 +1,11 @@
+"use client";
+
 import React from "react";
 import { MdArrowOutward } from "react-icons/md";
 import { motion } from "framer-motion";
 import { useSafeReducedMotion } from "../utils/motionVariants";
 import ImageWithSkeleton from "./ImageWithSkeleton";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import workDetails from "../data/workdetails";
 
 const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
@@ -28,7 +30,7 @@ const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
           }
         >
           <Link
-            to={`/work/${project.path}`}
+            href={`/work/${project.path}`}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="group flex flex-col gap-4 sm:gap-5 lg:gap-6"
           >
@@ -50,6 +52,7 @@ const WorkDetailCard = ({ image = null, imageAlt = "Images not found" }) => {
                   src={project.cardImage || image}
                   alt={project.cardImageAlt || imageAlt}
                   loading={index <= 2 ? "eager" : "lazy"}
+                  sizes="(max-width: 768px) 100vw, 852px"
                   wrapperClassName="w-full max-w-[852px] mx-auto aspect-[16/10]"
                   imgClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 />

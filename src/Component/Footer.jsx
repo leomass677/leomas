@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 const _motion = motion;
 import SafeMotion from "../utils/SafeMotion";
@@ -9,7 +11,7 @@ import IconMapper from "../Component/IconMapper";
 import { MdArrowOutward, MdFileDownload } from "react-icons/md";
 
 const Footer = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const footer = workdetails.footer;
   const [time, setTime] = useState("");
   const reduce = useSafeReducedMotion();
@@ -25,7 +27,7 @@ const Footer = () => {
 
   /* ── Handle navigation (no forced scroll) ── */
   const handleNavigation = (path) => {
-    navigate(path);
+    router.push(path);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

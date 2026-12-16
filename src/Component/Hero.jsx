@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import SafeMotion from "../utils/SafeMotion";
 import images from "../data/images";
@@ -33,7 +36,6 @@ const Hero = () => {
     <SafeMotion
       as="section"
       motionProps={{
-        ariaLabel: "Hero",
         initial: reduce ? undefined : "hidden",
         animate: reduce ? undefined : "visible",
         variants: container,
@@ -76,15 +78,16 @@ const Hero = () => {
           variants={reduce ? undefined : fadeInRight}
         >
           <motion.p
-            className="relative inline-block self-start text-base font-medium text-zinc-600"
+            className="relative inline-block self-start min-w-fit text-base font-medium text-zinc-600"
             variants={reduce ? undefined : scaleIn}
           >
             {images?.vector_curve && (
-              <img
+              <Image
                 src={images.vector_curve}
                 alt=""
                 aria-hidden="true"
-                decoding="async"
+                width={images.vector_curve.width}
+                height={images.vector_curve.height}
                 className="pointer-events-none absolute -left-1.5 -top-[18px] h-[33px] w-[44px] sm:-top-5 sm:h-[37px] sm:w-[50px]"
               />
             )}
@@ -111,11 +114,12 @@ const Hero = () => {
               .
             </p>
             {images?.underline && (
-              <img
+              <Image
                 src={images.underline}
                 alt=""
                 aria-hidden="true"
-                decoding="async"
+                width={images.underline.width}
+                height={images.underline.height}
                 className="block h-5 w-40 -translate-y-1 pl-3"
               />
             )}

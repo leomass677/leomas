@@ -1,6 +1,8 @@
+"use client";
+
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-const _motion = motion;
 import { useSafeReducedMotion } from "../utils/motionVariants";
 import images from "../data/images";
 
@@ -8,6 +10,7 @@ const UserCard = () => {
   const [hover, setHover] = useState(false);
   const reduce = useSafeReducedMotion();
   const Container = reduce ? "div" : motion.div;
+  const AvatarContainer = reduce ? "div" : motion.div;
   const containerProps = reduce
     ? {
         onMouseEnter: () => setHover(true),
@@ -26,29 +29,26 @@ const UserCard = () => {
         whileHover: { scale: 1.02 },
         whileTap: { scale: 0.98 },
       };
+  const avatarProps = reduce
+    ? { className: "absolute inset-0 translate-y-1" }
+    : {
+        className: "absolute inset-0",
+        animate: hover ? { scale: 1.25, y: "10%" } : { scale: 1, y: "10%" },
+        transition: { duration: 0.15, ease: "easeInOut" },
+      };
 
   return (
     <Container {...containerProps}>
       <div className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 rounded-full relative overflow-hidden liner">
-        {reduce ? (
-          <img
+        <AvatarContainer {...avatarProps}>
+          <Image
             src={images.Profiler1}
-            alt="profile image"
-            loading="lazy"
-            decoding="async"
-            className="absolute scale-101 translate-y-1 top-0 left-0 transition-transform duration-300 ease-out"
+            alt="Profile image"
+            fill
+            sizes="56px"
+            className="object-cover"
           />
-        ) : (
-          <motion.img
-            src={images.Profiler1}
-            alt="profile image"
-            loading="lazy"
-            decoding="async"
-            className="absolute scale-101 translate-y-1 top-0 left-0 transition-transform duration-300 ease-out"
-            animate={hover ? { scale: 1.25, y: "10%" } : { scale: 1, y: "10%" }}
-            transition={{ duration: 0.15, ease: "easeInOut" }}
-          />
-        )}
+        </AvatarContainer>
       </div>
       <div className="flex flex-col">
         {reduce ? (

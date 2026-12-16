@@ -1,5 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import SafeMotion from "../utils/SafeMotion";
 import { useSafeReducedMotion } from "../utils/motionVariants";
@@ -9,7 +12,7 @@ import { LuText, LuX, LuArrowUpRight } from "react-icons/lu";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
   const reduce = useSafeReducedMotion();
 
   /* ── Detect scroll for frosted glass effect ── */
@@ -22,7 +25,7 @@ const Navbar = () => {
   /* ── Close mobile menu on route change ── */
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   /* ── Lock body scroll when mobile menu is open ── */
   useEffect(() => {
@@ -73,7 +76,7 @@ const Navbar = () => {
             className="flex-shrink-0"
           >
             <Link
-              to="/"
+              href="/"
               onClick={handleLinkClick}
               className="no-underline block"
             >
@@ -85,11 +88,11 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-6">
             <div className="flex items-center gap-1 p-1 rounded-full  bg-white/10 border border-[#6B6B59]/10 shadow-[0_4px_24px_-12px_rgba(0,0,0,0.08)]">
               {navigation.map((item) => {
-                const isActive = location.pathname === item.path;
+                const isActive = pathname === item.path;
                 return (
                   <Link
                     key={item.name}
-                    to={item.path}
+                    href={item.path}
                     onClick={handleLinkClick}
                     className="relative px-4 py-1.5 rounded-full no-underline font-dm text-[14px] select-none"
                   >
@@ -143,7 +146,7 @@ const Navbar = () => {
               }
             >
               <Link
-                to="/contact"
+                href="/contact"
                 onClick={handleLinkClick}
                 className="
                   group inline-flex items-center gap-1.5
@@ -184,7 +187,7 @@ const Navbar = () => {
             >
               <div className="px-5 pt-3 pb-7 flex flex-col gap-2 font-dm">
                 {navigation.map((item, idx) => {
-                  const isActive = location.pathname === item.path;
+                  const isActive = pathname === item.path;
                   return (
                     <motion.div
                       key={item.name}
@@ -199,7 +202,7 @@ const Navbar = () => {
                       }
                     >
                       <Link
-                        to={item.path}
+                        href={item.path}
                         onClick={handleLinkClick}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl text-base no-underline transition-colors ${
                           isActive
@@ -223,7 +226,7 @@ const Navbar = () => {
                   className="pt-3 mt-1 border-t border-[#6B6B59]/10"
                 >
                   <Link
-                    to="/contact"
+                    href="/contact"
                     onClick={handleLinkClick}
                     className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#141413] text-white text-[15px] font-medium no-underline shadow-sm active:scale-[0.99] transition-transform"
                   >

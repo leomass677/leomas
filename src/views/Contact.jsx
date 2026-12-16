@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+"use client";
+
+import React, { useState } from "react";
 import { TbSend2 } from "react-icons/tb";
 import { FaCheck } from "react-icons/fa";
 import emailjs from "@emailjs/browser";

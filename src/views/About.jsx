@@ -1,6 +1,7 @@
+"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
-const _motion = motion;
 import IconMapper from "../Component/IconMapper";
 import about from "../data/about";
 import images from "../data/images";
@@ -8,7 +9,6 @@ import BeyondTheScreen from "../Component/beyondTheScreen";
 import ImageWithSkeleton from "../Component/ImageWithSkeleton";
 import AboutWebsite from "../Component/aboutWebsite";
 import WorkExperience from "../Component/workExperience";
-import { useEffect } from "react";
 
 /* ── Animation variants for container staggering ── */
 const containerVariants = {
@@ -180,6 +180,7 @@ const About = () => {
               src={images.about_image}
               alt={about.bio.title}
               loading="eager"
+              sizes="(max-width: 1024px) 100vw, 420px"
               wrapperClassName="w-full lg:max-w-[420px]"
               imgClassName="object-cover w-full h-auto transition-all duration-300"
             />

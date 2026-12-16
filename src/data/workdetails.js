@@ -2,15 +2,11 @@ import ai_resume_image from "../assets/ai_resume_image.svg";
 import ai_mockup from "../assets/ai_mockup.svg";
 import crowdsourced_image from "../assets/Crowdsourced_image.svg";
 import architecture from "../assets/architecture.svg";
-import muktar_pdf from "../assets/muktar.pdf";
-import beiroot_mockup from "../assets/beiroot_mockup.svg";
 import beiroot_mockup_mobile from "../assets/beiroot_mockup_mobile.svg";
 import splitz_mockup from "../assets/split_mockup.svg";
 import splitz from "../assets/splitz.svg";
 import beiroot from "../assets/beiroot.svg";
 import advisor_dashboard from "../assets/ai-advisor.png";
-import cgpa_calculator from "../assets/cgpa-calculator.png";
-import resource_hub from "../assets/resources-hub.png";
 import student_dashbaord from "../assets/student-dashbaord.png";
 
 const workDetails = {
@@ -485,7 +481,7 @@ const workDetails = {
     downloads: {
       cv: {
         title: "Download CV",
-        url: muktar_pdf,
+        url: "/muktar.pdf",
         fileSize: function () {
           const fileSizeInBytes = 1024 * 1024; // Example file size (1 MB)
           const fileSizeInMB = (fileSizeInBytes / (1024 * 1024)).toFixed(2);

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 const _motion = motion;
@@ -120,6 +122,7 @@ const CertificateDialog = ({ item, onClose }) => {
                   src={item?.certificateUrl}
                   alt={`${item.role} certificate`}
                   loading="eager"
+                  sizes="(max-width: 640px) 100vw, 320px"
                   wrapperClassName="w-full h-full"
                   imgClassName="object-cover w-auto h-full max-h-[320px]"
                 />

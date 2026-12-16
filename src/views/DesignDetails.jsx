@@ -1,5 +1,4 @@
-import React from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import Link from "next/link";
 import workDetails from "../data/workdetails";
 import { MdArrowOutward } from "react-icons/md";
 import { LuChevronRight } from "react-icons/lu";
@@ -30,9 +29,8 @@ const TOOL_ICONS = {
   Java: <FaJava className="text-[rgb(237,139,0)]" />,
 };
 
-const DesignDetails = () => {
-  const { projectPath } = useParams();
-  const navigate = useNavigate();
+const DesignDetails = ({ projectPath: projectPathProp, params }) => {
+  const projectPath = projectPathProp || params?.projectPath;
 
   const projects = workDetails.projects;
   const currentProject = projects.find((d) => d?.path === projectPath);
@@ -45,7 +43,7 @@ const DesignDetails = () => {
           <p className="text-5xl font-bold text-[#6B6B59] mb-3">404</p>
           <p className="text-[#808080] text-base mb-6">Project not found.</p>
           <Link
-            to="/work"
+            href="/work"
             className="inline-flex items-center gap-2 text-sm font-medium text-[#6B6B59] border border-[#6B6B59]/30 rounded-full px-5 py-2 hover:bg-[#6B6B59]/[0.06] transition-all no-underline"
           >
             <TbArrowLeft size={14} /> Back to all work
@@ -57,11 +55,6 @@ const DesignDetails = () => {
 
   const currentIndex = projects.findIndex((d) => d?.path === projectPath);
   const nextProject = projects[currentIndex + 1];
-
-  const handleNext = () => {
-    navigate(`/work/${nextProject ? nextProject.path : projects[0].path}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <main className="min-h-screen bg-[#FCFCFD] mt-14 sm:mt-14 md:mt-16 lg:mt-20 mb-4 pb-20">
@@ -152,6 +145,7 @@ const DesignDetails = () => {
               src={currentProject.cardImage}
               alt={currentProject.title}
               loading="lazy"
+              sizes="(max-width: 768px) 100vw, 852px"
               wrapperClassName="w-full max-w-[852px] mx-auto"
               imgClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             />
@@ -276,6 +270,7 @@ const DesignDetails = () => {
                   alt={currentProject?.informationArchitecture?.imageAlt}
                   loading="lazy"
                   decoding="async"
+                  sizes="(max-width: 768px) 100vw, 852px"
                   wrapperClassName="w-full max-w-[852px] mx-auto block"
                   imgClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 />
@@ -310,6 +305,7 @@ const DesignDetails = () => {
                     alt={currentProject?.visualIdentity.imageAlt}
                     loading="lazy"
                     decoding="async"
+                    sizes="(max-width: 768px) 100vw, 852px"
                     wrapperClassName="w-full max-w-[852px] mx-auto block"
                     imgClassName="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                   />
@@ -334,15 +330,15 @@ const DesignDetails = () => {
         {/* ━━━ NEXT PROJECT ━━━ */}
         {nextProject && (
           <div className="w-full border-t border-[#6B6B59]/[0.13] pt-14 lg:pt-16  text-center">
-            <button
-              onClick={handleNext}
+            <Link
+              href={`/work/${nextProject.path}`}
               className="group inline-flex flex-col items-center gap-2 cursor-pointer bg-transparent border-none"
             >
               <span className="text-[24px] sm:text-[28px] md:text-[32px] font-bold text-[#0F0E0E] tracking-[-0.015em] flex items-center gap-1 sm:gap-2 group-hover:text-[#6B6B59] transition-colors">
                 Next Project
                 <TbArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-[28px] sm:text-[32px] md:text-[34px]" />
               </span>
-            </button>
+            </Link>
           </div>
         )}
 

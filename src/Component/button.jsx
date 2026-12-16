@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import classNames from "classnames";
 
 const Button = ({
@@ -44,7 +45,13 @@ const Button = ({
       {isLoading ? "Loading..." : children}
       {icon && (
         <div className="ml-2 rounded-full bg-shade">
-          <img src={icon} alt="button icon" className="size-10 object-cover" />
+          <Image
+            src={icon}
+            alt="button icon"
+            width={40}
+            height={40}
+            className="size-10 object-cover"
+          />
         </div>
       )}
     </button>

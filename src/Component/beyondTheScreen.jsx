@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { motion } from "framer-motion";
 const _motion = motion;
@@ -37,6 +39,7 @@ const BeyondTheScreen = () => {
             src={images.screen2}
             alt="Beyond the screen — photo one"
             loading="eager"
+            sizes="(max-width: 640px) 100vw, 50vw"
             wrapperClassName="w-full"
             imgClassName="w-full h-full object-cover aspect-[4/3] sm:aspect-auto sm:h-[320px] md:h-[360px] lg:h-[420px] xl:h-[480px]"
           />
@@ -52,6 +55,7 @@ const BeyondTheScreen = () => {
             src={images.screen1}
             alt="Beyond the screen — photo two"
             loading="eager"
+            sizes="(max-width: 640px) 100vw, 50vw"
             wrapperClassName="w-full"
             imgClassName="w-full h-full object-cover aspect-[4/3] sm:aspect-auto sm:h-[320px] md:h-[360px] lg:h-[420px] xl:h-[480px]"
           />

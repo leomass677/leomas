@@ -91,10 +91,12 @@ const about = {
       {
         id: 1,
         role: "Software Development Intern",
+        link:"https://swglobal.com/#",
+
         company: "SW Global",
         location: "Abuja, Nigeria",
-        period: { start: "2025-09", end: "2025-11" },
-        dateDisplay: "Sep 2025 – Nov 2025",
+        period: { start: "2025-09", end: "Present" },
+        dateDisplay: "Sep 2025 – Present",
         certificateUrl: null,
         hasCertificate: false,
         highlights: [
@@ -102,11 +104,20 @@ const about = {
           "Collaborated with cross-functional teams",
           "Implemented features using modern tech stack",
         ],
-        technologies: ["Figma", "React", "Git", "GitHub"],
+        technologies: [
+          "Figma",
+          "React",
+          "Git",
+          "GitHub",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+        ].sort((a, b) => a - b),
       },
       {
         id: 2,
         role: "Product Design",
+        link:"https://malhub.org/",
         company: "MALHUB",
         location: "Ilorin, Nigeria",
         period: { start: "2025-06", end: "2025-09" },
@@ -123,6 +134,8 @@ const about = {
       {
         id: 3,
         role: "Frontend Development",
+                link:"https://malhub.org/",
+
         company: "MALHUB",
         location: "Ilorin, Nigeria",
         period: { start: "2025-03", end: "2025-07" },
@@ -221,13 +234,16 @@ const about = {
   // Website Info
   website: {
     title: "About This Website",
-    version: "v1.0.0",
+    version: "v1.0.1",
     designPhilosophy:
       "Clean, minimal, and performance focused interface designed with a strong emphasis on user experience. Built using React, Tailwind CSS, Framer Motion, React Icons, and Lenis for smooth scrolling, with typography powered by Inter and Roboto Flex. The design is first crafted in Figma and refined using modern web development practices.",
     technologies: [
+       { name: "JavScript", role: "PL" },
+        { name: "Typescript", role: "PL" },
       { name: "React", role: "Frontend Framework" },
       { name: "Tailwind CSS", role: "Styling" },
       { name: "Vite", role: "Build Tool" },
+       { name: "Next.js", role: "Build Tool" },
       { name: "React Router", role: "Navigation" },
     ],
     built: {
